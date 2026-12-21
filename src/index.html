@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <span>Salary<span class="brand-highlight">Calc</span></span>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">MENU PRINCIPAL</span>
+
+                <button class="nav-item active">
+                    <span>▦</span>
+                    Calculadora
+                </button>
+
+                <button class="nav-item" disabled>
+                    <span>◷</span>
+                    Histórico
+                    <small>Em breve</small>
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span>Salary Calculator</span>
+                <small>Versão 1.0.0</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <span class="breadcrumb">Aplicação / Calculadora</span>
+                    <h1>Calculadora salarial</h1>
+                    <p>Simule seu salário líquido de forma simples.</p>
+                </div>
+
+                <div class="year-badge">REFERÊNCIA 2026</div>
+            </header>
+
+
+            <div class="content-grid">
+
+                <!-- FORMULÁRIO -->
+                <section class="calculator-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h2>Dados da simulação</h2>
+                            <p>Informe seus dados para calcular o salário líquido.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Regime de contratação</label>
+
+                        <div class="regime-selector">
+                            <button class="regime-option active" data-regime="CLT">
+                                CLT
+                            </button>
+
+                            <button class="regime-option" data-regime="PJ">
+                                PJ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="salary-label">Salário bruto mensal</label>
+
+                        <div class="input-wrapper">
+                            <span>R$</span>
+                            <input
+                                type="number"
+                                id="salary"
+                                placeholder="0,00"
+                                min="0"
+                                step="0.01"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- CAMPOS CLT -->
+                    <div id="clt-fields">
+
+                        <div class="form-group">
+                            <label for="dependents">Dependentes para IRRF</label>
+                            <input
+                                type="number"
+                                id="dependents"
+                                value="0"
+                                min="0"
+                                step="1"
+                            >
+                        </div>
+
+                    </div>
+
+                    <!-- CAMPOS PJ -->
+                    <div id="pj-fields" class="hidden">
+
+                        <div class="form-group">
+                            <label for="tax-rate">Alíquota efetiva de impostos (%)</label>
+                            <input
+                                type="number"
+                                id="tax-rate"
+                                value="6"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pj-inss">Contribuição mensal ao INSS (R$)</label>
+                            <input
+                                type="number"
+                                id="pj-inss"
+                                value="0"
+                                min="0"
+                                step="0.01"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="other-expenses">Outras despesas (R$)</label>
+                            <input
+                                type="number"
+                                id="other-expenses"
+                                value="0"
+                                min="0"
+                                step="0.01"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="section-divider"></div>
+
+                    <div class="form-group">
+                        <label for="transport">Transporte (R$)</label>
+                        <input
+                            type="number"
+                            id="transport"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="health">Plano de saúde (R$)</label>
+                        <input
+                            type="number"
+                            id="health"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="meal">Alimentação (R$)</label>
+                        <input
+                            type="number"
+                            id="meal"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                        >
+                    </div>
+
+                    <button id="calculate-button" class="calculate-button">
+                        Calcular salário líquido
+                    </button>
+
+                </section>
+
+
+                <!-- RESULTADO -->
+                <section class="result-column">
+
+                    <div class="result-card">
+
+                        <span class="result-label">SALÁRIO LÍQUIDO ESTIMADO</span>
+
+                        <h2 id="net-salary">R$ 0,00</h2>
+
+                        <div class="result-description">
+                            Valor disponível após os descontos.
+                        </div>
+
+                        <div class="result-divider"></div>
+
+                        <div class="result-row">
+                            <span>Salário bruto</span>
+                            <strong id="gross-salary">R$ 0,00</strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Total de descontos</span>
+                            <strong id="total-deductions" class="negative">
+                                R$ 0,00
+                            </strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Comprometimento</span>
+                            <strong id="deduction-percentage">0%</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="breakdown-card">
+
+                        <h3>Detalhamento dos descontos</h3>
+
+                        <div id="deduction-list">
+                            <div class="empty-result">
+                                Realize uma simulação para visualizar os descontos.
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="app-footer">
+                Salary Calculator · Simulação financeira mensal
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="renderer.js"></script>
+
+</body>
+</html>
