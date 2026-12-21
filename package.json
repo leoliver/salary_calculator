@@ -1,7 +1,8 @@
 {
   "name": "salary-calculator",
+  "productName": "Salary Calculator",
   "version": "1.0.0",
-  "description": "Calculadora de salário líquido CLT e PJ",
+  "description": "CLT and PJ Salary Calculator",
   "main": "src/main.js",
   "scripts": {
     "start": "electron-forge start",
@@ -10,7 +11,7 @@
     "release": "electron-forge release"
   },
   "keywords": [],
-  "author": "",
+  "author": "Leonardo Oliveira",
   "license": "ISC",
   "devDependencies": {
     "@electron-forge/cli": "^8.1.2",
@@ -24,7 +25,8 @@
     "electron": "^39.2.7"
   },
   "allowScripts": {
-    "electron@39.8.10": true
+    "electron@39.8.10": true,
+    "electron-winstaller@5.4.4": true
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1"
